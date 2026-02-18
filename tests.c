@@ -1,6 +1,8 @@
 #include <assert.h>
 #include "main.h"
 
+/* TASK 1 */
+
 void test_getPerimeter() {
     int length = 5;
     int width = 3;
@@ -19,7 +21,9 @@ void test_getArea() {
     assert(result == 15);
 }
 
-void test_setLength() {
+/* TASK 2 — setLength tests */
+
+void test_setLength_valid() {
     int length = 1;
 
     setLength(10, &length);
@@ -27,7 +31,25 @@ void test_setLength() {
     assert(length == 10);
 }
 
-void test_setWidth() {
+void test_setLength_min() {
+    int length = 5;
+
+    setLength(1, &length);
+
+    assert(length == 1);
+}
+
+void test_setLength_max() {
+    int length = 5;
+
+    setLength(99, &length);
+
+    assert(length == 99);
+}
+
+/* TASK 2 — setWidth tests */
+
+void test_setWidth_valid() {
     int width = 1;
 
     setWidth(20, &width);
@@ -35,9 +57,33 @@ void test_setWidth() {
     assert(width == 20);
 }
 
+void test_setWidth_min() {
+    int width = 5;
+
+    setWidth(1, &width);
+
+    assert(width == 1);
+}
+
+void test_setWidth_max() {
+    int width = 5;
+
+    setWidth(99, &width);
+
+    assert(width == 99);
+}
+
+/* RUN ALL TESTS */
+
 void runTests() {
     test_getPerimeter();
     test_getArea();
-    test_setLength();
-    test_setWidth();
+
+    test_setLength_valid();
+    test_setLength_min();
+    test_setLength_max();
+
+    test_setWidth_valid();
+    test_setWidth_min();
+    test_setWidth_max();
 }
